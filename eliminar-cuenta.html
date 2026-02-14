@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar cuenta - AdmiLogistic TMS</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; padding: 48px 24px; }
+        .logo { font-size: 24px; font-weight: 700; color: #1e40af; margin-bottom: 32px; }
+        h1 { font-size: 28px; margin-bottom: 8px; }
+        .subtitle { color: #64748b; margin-bottom: 32px; }
+        .warning { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 16px; margin-bottom: 24px; font-size: 14px; color: #92400e; }
+        .warning strong { display: block; margin-bottom: 4px; }
+        form { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; }
+        label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+        input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; margin-bottom: 16px; font-family: inherit; }
+        input:focus, textarea:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+        textarea { resize: vertical; min-height: 80px; }
+        .btn { width: 100%; padding: 12px; background: #dc2626; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; }
+        .btn:hover { background: #b91c1c; }
+        .info { margin-top: 24px; font-size: 13px; color: #64748b; }
+        .info p { margin-bottom: 8px; }
+        .info a { color: #2563eb; }
+        .success { background: #f0fdf4; border: 1px solid #86efac; border-radius: 12px; padding: 24px; display: none; }
+        .success h2 { color: #166534; margin-bottom: 8px; }
+        .success p { color: #15803d; font-size: 14px; }
+        .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 12px; color: #94a3b8; }
+        .footer a { color: #2563eb; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">AdmiLogistic TMS</div>
+        <h1>Eliminar mi cuenta</h1>
+        <p class="subtitle">Solicita la eliminacion de tu cuenta y todos los datos asociados en AdmiLogistic TMS.</p>
+
+        <div class="warning">
+            <strong>Atencion:</strong>
+            La eliminacion de tu cuenta es permanente e irreversible. Se eliminaran todos tus datos, incluyendo vehiculos, conductores, viajes, mantenimientos, finanzas e informes.
+        </div>
+
+        <form id="deleteForm">
+            <label for="email">Correo electronico de tu cuenta *</label>
+            <input type="email" id="email" required placeholder="tu@email.com">
+
+            <label for="motivo">Motivo (opcional)</label>
+            <textarea id="motivo" placeholder="Cuentanos por que quieres eliminar tu cuenta..."></textarea>
+
+            <button type="submit" class="btn">Solicitar eliminacion de cuenta</button>
+        </form>
+
+        <div class="success" id="successMsg">
+            <h2>Solicitud recibida</h2>
+            <p>Hemos recibido tu solicitud de eliminacion de cuenta. Procesaremos tu solicitud en un plazo maximo de <strong>30 dias</strong>. Recibiras un correo de confirmacion cuando tu cuenta y todos los datos asociados hayan sido eliminados.</p>
+            <p style="margin-top:12px">Si tienes alguna duda, contacta con nosotros en <a href="mailto:contacto@admilogistic.es">contacto@admilogistic.es</a>.</p>
+        </div>
+
+        <div class="info">
+            <p><strong>Datos que se eliminaran:</strong> perfil de usuario, vehiculos, conductores, viajes, mantenimientos, finanzas, documentos, informes y cualquier otro dato asociado a tu cuenta.</p>
+            <p><strong>Plazo:</strong> tu solicitud se procesara en un maximo de 30 dias. Los datos fiscales pueden conservarse hasta 5 anos segun la legislacion vigente.</p>
+            <p><strong>Alternativa:</strong> tambien puedes enviar tu solicitud directamente a <a href="mailto:contacto@admilogistic.es">contacto@admilogistic.es</a>.</p>
+        </div>
+
+        <div class="footer">
+            <a href="https://www.admilogistic.es/privacidad.html">Politica de privacidad</a>
+            <span style="margin:0 8px">|</span>
+            &copy; 2026 AdmiLogistic. Todos los derechos reservados.
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('deleteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var email = document.getElementById('email').value;
+            var motivo = document.getElementById('motivo').value;
+
+            // Enviar por email como fallback seguro
+            var subject = encodeURIComponent('Solicitud de eliminacion de cuenta');
+            var body = encodeURIComponent('Email de la cuenta: ' + email + '\nMotivo: ' + (motivo || 'No especificado') + '\n\nSolicito la eliminacion completa de mi cuenta y todos los datos asociados en AdmiLogistic TMS.');
+            window.open('mailto:contacto@admilogistic.es?subject=' + subject + '&body=' + body);
+
+            // Mostrar confirmacion
+            document.getElementById('deleteForm').style.display = 'none';
+            document.getElementById('successMsg').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
